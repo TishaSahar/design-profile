@@ -545,6 +545,43 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; background: v
 .about__interior { width: 100%; max-width: 32rem; aspect-ratio: 4 / 5; justify-self: end; }
 
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
+/* ── Reviews ──────────────────────────────────────────────────────────────── */
+.reviews { display: grid; gap: 3rem; justify-items: start; }
+.reviews__head { display: grid; grid-template-columns: 4fr 8fr; gap: 1.5rem 4rem; align-items: end; width: 100%; }
+.reviews__intro { display: grid; gap: 1rem; }
+.reviews__intro .kicker { margin-bottom: 0; }
+.reviews__text { max-width: 40rem; }
+/* A row of cards that scrolls sideways (see src/reviews-carousel.js): two in view on
+   a computer, one with the next peeking out on smaller screens. */
+.reviews__carousel { display: grid; gap: 1.5rem; width: 100%; min-width: 0; }
+.reviews__list {
+  display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.reviews__list::-webkit-scrollbar { display: none; }
+.reviews__list > li { flex: 0 0 calc((100% - 1.5rem) / 2); scroll-snap-align: start; }
+.reviews__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.reviews__carousel.is-static .reviews__controls { display: none; }
+.reviews__dots { display: flex; gap: .5rem; }
+.reviews__dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--hairline); transition: background .3s, transform .3s; }
+.reviews__dot.is-active { background: var(--burgundy); transform: scale(1.25); }
+.reviews__arrows { display: flex; gap: .5rem; }
+.reviews__nav {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--hairline);
+  display: grid; place-items: center; color: var(--charcoal);
+  font-family: var(--serif); font-size: 1.75rem; line-height: 1;
+  transition: background .2s, border-color .2s;
+}
+.reviews__nav:hover { background: var(--paper); border-color: var(--charcoal); }
+.review { display: flex; flex-direction: column; gap: 1.25rem; height: 100%; margin: 0; padding: 2rem; background: var(--paper); border: 1px solid var(--hairline); }
+.review__stars { display: flex; gap: .2rem; font-size: 14px; letter-spacing: 0; color: var(--burgundy); }
+.review__star--off { color: var(--hairline); }
+.review__quote { flex: 1; margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.45; color: var(--charcoal); }
+.review__quote p + p { margin-top: .75em; }
+.review__author { display: grid; gap: .25rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
+.review__name { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--charcoal); font-style: normal; }
+.review__date { font-size: 12px; color: var(--muted); }
 .faq { display: grid; grid-template-columns: 4fr 8fr; gap: 4rem; }
 .faq__intro { display: grid; gap: 1rem; align-content: start; }
 .faq__intro .kicker { margin-bottom: 0; }
@@ -739,7 +776,8 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; background: v
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-cards { grid-template-columns: 1fr; max-width: 40rem; margin: 0 auto; }
   .calc { grid-template-columns: 1fr; }
-  .about__grid, .faq, .contacts__grid { grid-template-columns: 1fr; }
+  .about__grid, .reviews__head, .faq, .contacts__grid { grid-template-columns: 1fr; }
+  .reviews__list > li { flex-basis: 85%; }
   .about__interior { justify-self: start; }
   .section-head { flex-direction: column; align-items: flex-start; }
   .section-head .caps { text-align: left; }

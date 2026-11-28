@@ -205,6 +205,7 @@
       </div>
     </section>
 
+
     <!-- ── 07. FAQ ──────────────────────────────────────────────────────── -->
     <!-- Questions and answers come from backend/config/about/faq.yaml. -->
     <section class="section container faq" id="faq" hidden>
@@ -313,6 +314,34 @@
           </div>
         </form>
       </div>
+    </section>
+
+    <!-- ── Reviews ──────────────────────────────────────────────────────── -->
+    <section class="section container reviews" id="reviews">
+      <div class="reviews__head">
+        <div class="reviews__intro">
+          <span class="kicker" data-i18n="reviews_kicker">Отзывы</span>
+          <h2 class="section-title section-title--md" data-i18n="reviews_title">Что говорят клиенты</h2>
+        </div>
+        <p class="muted reviews__text" data-i18n="reviews_text"></p>
+      </div>
+      <!-- Cards come from src/reviews.js. -->
+      <div class="reviews__carousel" id="reviews-carousel" hidden>
+        <ul class="reviews__list" id="reviews-list"></ul>
+        <div class="reviews__controls">
+          <div class="reviews__dots" aria-hidden="true"></div>
+          <div class="reviews__arrows">
+            <button type="button" class="reviews__nav" data-review-step="-1" data-i18n-aria-label="reviews_prev" aria-label="Предыдущий отзыв">‹</button>
+            <button type="button" class="reviews__nav" data-review-step="1" data-i18n-aria-label="reviews_next" aria-label="Следующий отзыв">›</button>
+          </div>
+        </div>
+        <span class="visually-hidden" aria-live="polite" data-reviews-status></span>
+      </div>
+      <a class="btn btn--dark reviews__more" href="https://flatica.ru/pro/olga-matrenina#reviews" target="_blank" rel="noopener">
+        <span data-i18n="reviews_link">Больше отзывов на Flatica</span>
+        <span aria-hidden="true">&nbsp;↗</span>
+        <span class="visually-hidden" data-i18n="link_new_tab">(откроется в новой вкладке)</span>
+      </a>
     </section>
   </main>
 

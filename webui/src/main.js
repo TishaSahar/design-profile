@@ -4,6 +4,8 @@ import {
   CATEGORIES, categoryOf, esc, pad, photoHTML, initPhotos, projectCardHTML, projectCaseHTML,
   projectPhotoUrls, initCardGalleries,
 } from "./project-view.js";
+import { REVIEWS } from "./reviews.js";
+import { initReviewCarousel, syncReviewCarousel } from "./reviews-carousel.js";
 
 // Prices in euros per m², by property type and service.
 const PRICING = {
@@ -38,6 +40,7 @@ initMenu();
 initCalculator();
 initForm();
 initClicks();
+initReviewCarousel($("reviews-carousel"));
 renderStatic();
 loadData();
 window.addEventListener("hashchange", handleHash);
@@ -67,6 +70,7 @@ function renderStatic() {
   renderServiceOptions();
   renderProcess();
   renderFacts();
+  renderReviews();
 }
 
 // Content that depends on the API.
@@ -471,6 +475,28 @@ function toggleFaq(button) {
   button.setAttribute("aria-expanded", String(open));
   button.querySelector(".faq__icon").textContent = open ? "−" : "+";
   $(`faq-answer-${i}`).hidden = !open;
+}
+
+// Reviews come from src/reviews.js; without any the section shows only the Flatica link.
+function renderReviews() {
+  $("reviews-carousel").hidden = !REVIEWS.length;
+  $("reviews-list").innerHTML = REVIEWS.map((review) => {
+    const rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
+    const stars = Array.from({ length: 5 }, (_, i) =>
+      `<span class="review__star${i < rating ? "" : " review__star--off"}">★</span>`).join("");
+    return `
+      <li>
+        <figure class="review">
+          <div class="review__stars" role="img" aria-label="${esc(t("reviews_rating", rating))}">${stars}</div>
+          <blockquote class="review__quote">${paragraphs(localized(review.text))}</blockquote>
+          <figcaption class="review__author">
+            <cite class="review__name">${esc(review.author)}</cite>
+            ${review.date ? `<span class="review__date">${esc(review.date)}</span>` : ""}
+          </figcaption>
+        </figure>
+      </li>`;
+  }).join("");
+  syncReviewCarousel();
 }
 
 function renderContacts() {
