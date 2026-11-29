@@ -132,6 +132,15 @@ export const LOCALES = {
       { label: "География", value: "Дистанционно по всему миру" },
     ],
 
+    reviews_kicker: "Отзывы",
+    reviews_title: "Что говорят клиенты",
+    reviews_text: "Отзывы заказчиков о моей работе собраны на Flatica — профессиональной платформе для дизайнеров интерьера.",
+    reviews_link: "Больше отзывов на Flatica",
+    reviews_rating: (n) => `Оценка ${n} из 5`,
+    reviews_prev: "Предыдущий отзыв",
+    reviews_next: "Следующий отзыв",
+    reviews_position: (i, n) => `Отзыв ${i} из ${n}`,
+    link_new_tab: "(откроется в новой вкладке)",
     faq_kicker: "Вопросы и ответы",
     faq_title: "Частые вопросы о работе",
     // The questions and answers themselves live in backend/config/about/faq.yaml.
@@ -351,6 +360,15 @@ export const LOCALES = {
       { label: "Location", value: "Remote, worldwide" },
     ],
 
+    reviews_kicker: "Reviews",
+    reviews_title: "What clients say",
+    reviews_text: "Client reviews of my work are collected on Flatica, a professional platform for interior designers (in Russian).",
+    reviews_link: "More reviews on Flatica",
+    reviews_rating: (n) => `Rated ${n} out of 5`,
+    reviews_prev: "Previous review",
+    reviews_next: "Next review",
+    reviews_position: (i, n) => `Review ${i} of ${n}`,
+    link_new_tab: "(opens in a new tab)",
     faq_kicker: "Questions & answers",
     faq_title: "Frequently asked questions",
     faq_text:
