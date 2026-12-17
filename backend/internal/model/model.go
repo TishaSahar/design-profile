@@ -81,6 +81,15 @@ type ProjectRequest struct {
 	Consented        bool         `json:"consented"             db:"consented"`
 	CreatedAt        time.Time    `json:"created_at"            db:"created_at"`
 	Attachments      []Attachment `json:"attachments,omitempty" db:"-"`
+	// Blacklist tells, for each contact of the request that can be blacklisted
+	// ("email", "phone"), whether it is. Filled in for the admin only.
+	Blacklist map[string]bool `json:"blacklist,omitempty" db:"-"`
+}
+
+// BlacklistContact is a normalized contact that may not submit requests.
+type BlacklistContact struct {
+	Kind  string // "email" or "phone"
+	Value string
 }
 
 // Attachment represents a binary file attached to a project request.

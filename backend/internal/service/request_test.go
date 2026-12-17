@@ -124,7 +124,7 @@ func validRequest() CreateRequestInput {
 
 func TestCreateRequest_NotifyingAdmins_QueuesTaskInSameSave(t *testing.T) {
 	repo := &fakeRequestRepo{}
-	svc := NewRequestService(repo)
+	svc := NewRequestService(repo, fakeBlacklist{})
 	woken := 0
 	svc.NotifyAdmins(func() { woken++ })
 
@@ -142,7 +142,7 @@ func TestCreateRequest_NotifyingAdmins_QueuesTaskInSameSave(t *testing.T) {
 
 func TestCreateRequest_NotificationsOff_QueuesNothing(t *testing.T) {
 	repo := &fakeRequestRepo{}
-	_, err := NewRequestService(repo).Create(context.Background(), validRequest())
+	_, err := NewRequestService(repo, fakeBlacklist{}).Create(context.Background(), validRequest())
 	require.NoError(t, err)
 	assert.Empty(t, repo.tasks)
 }

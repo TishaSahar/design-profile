@@ -64,6 +64,8 @@ export const api = {
     // Admin
     list: () => request("GET", "/admin/requests"),
     get: (id) => request("GET", `/admin/requests/${id}`),
+    blacklist: (id) => request("POST", `/admin/requests/${id}/blacklist`),
+    unblacklist: (id) => request("DELETE", `/admin/requests/${id}/blacklist`),
     attachmentUrl: (requestId, attachmentId) =>
       `${CONFIG.BASE_URL}/admin/requests/${requestId}/attachments/${attachmentId}`,
   },

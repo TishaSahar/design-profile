@@ -621,7 +621,7 @@ async function submitRequest(e) {
     syncPreferredContact();
     $("form-success").hidden = false;
   } catch (err) {
-    fail(err.message);
+    fail(err.status === 403 ? t("err_blacklisted") : err.message);
   } finally {
     submit.disabled = false;
     submit.textContent = t("form_submit");

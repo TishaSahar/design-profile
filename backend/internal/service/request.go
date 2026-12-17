@@ -30,15 +30,16 @@ type requestRepo interface {
 }
 
 type RequestService struct {
-	repo requestRepo
+	repo      requestRepo
+	blacklist blacklistRepo
 	// notify: whether a new request queues an email to the admins (they are
 	// set in notifications.yaml); onQueued wakes the task worker to send it now.
 	notify   bool
 	onQueued func()
 }
 
-func NewRequestService(repo requestRepo) *RequestService {
-	return &RequestService{repo: repo}
+func NewRequestService(repo requestRepo, blacklist blacklistRepo) *RequestService {
+	return &RequestService{repo: repo, blacklist: blacklist}
 }
 
 // NotifyAdmins makes every new request queue a TaskNewOrderNotification;
@@ -67,6 +68,7 @@ type AttachmentInput struct {
 }
 
 // Create validates and stores a new project request with attachments.
+// It returns ErrBlacklisted if the client's e-mail or phone is blacklisted.
 func (s *RequestService) Create(ctx context.Context, input CreateRequestInput) (*model.ProjectRequest, error) {
 	if !input.Consented {
 		return nil, fmt.Errorf("consent to personal data processing is required")
@@ -96,6 +98,9 @@ func (s *RequestService) Create(ctx context.Context, input CreateRequestInput) (
 		PreferredContact: input.PreferredContact,
 		Description:      input.Description,
 		Consented:        input.Consented,
+	}
+	if err := s.checkBlacklist(ctx, request); err != nil {
+		return nil, err
 	}
 	attachments := make([]model.Attachment, 0, len(input.Attachments))
 	for _, a := range input.Attachments {
@@ -131,11 +136,26 @@ func (s *RequestService) Create(ctx context.Context, input CreateRequestInput) (
 }
 
 func (s *RequestService) List(ctx context.Context) ([]model.ProjectRequest, error) {
-	return s.repo.List(ctx)
+	requests, err := s.repo.List(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.markBlacklisted(ctx, requests); err != nil {
+		return nil, err
+	}
+	return requests, nil
 }
 
 func (s *RequestService) GetByID(ctx context.Context, id uuid.UUID) (*model.ProjectRequest, error) {
-	return s.repo.GetByID(ctx, id)
+	req, err := s.repo.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	marked := []model.ProjectRequest{*req}
+	if err := s.markBlacklisted(ctx, marked); err != nil {
+		return nil, err
+	}
+	return &marked[0], nil
 }
 
 // GetAttachmentData returns binary data for a request attachment.

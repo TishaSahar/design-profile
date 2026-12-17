@@ -184,6 +184,7 @@ export const LOCALES = {
     err_name: "Укажите имя и фамилию.",
     err_email: "Укажите корректный e-mail.",
     err_consent: "Необходимо согласие на обработку персональных данных.",
+    err_blacklisted: "Заявки с этими контактами не принимаются.",
     err_load: "Не удалось загрузить данные:",
 
     footer_role: "Olga Sakha — Interior Design",
@@ -411,6 +412,7 @@ export const LOCALES = {
     err_name: "Please enter your first and last name.",
     err_email: "Please enter a valid e-mail address.",
     err_consent: "You must consent to the processing of personal data.",
+    err_blacklisted: "Requests from these contacts are not accepted.",
     err_load: "Could not load data:",
 
     footer_role: "Olga Sakha — Interior Design",
