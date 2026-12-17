@@ -213,6 +213,9 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 .request-detail h3 { margin: 1.25rem 0 .5rem; }
 .request-detail__meta { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; font-size: .9rem; }
 .request-detail__meta dt { color: #888; }
+.blacklist-badge { display: inline-block; white-space: nowrap; margin-left: .35rem; padding: .1rem .6rem; border-radius: 999px; background: #fee2e2; color: #b91c1c; font-size: .75rem; }
+.request-blacklist { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e5e5e5; }
+.request-blacklist__hint { flex-basis: 100%; color: #666; font-size: .85rem; }
 .request-detail__description { white-space: pre-line; }
 .request-detail__badge { margin-left: .35rem; padding: .1rem .6rem; border-radius: 999px; background: var(--c-accent); color: #fff; font-size: .75rem; }
 .attachments { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }

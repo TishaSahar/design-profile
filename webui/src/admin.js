@@ -748,6 +748,7 @@ async function renderRequests(content) {
           <div class="admin-list__row">
             <div>
               <strong>${esc(r.first_name)} ${esc(r.last_name)}</strong>
+              ${Object.values(r.blacklist ?? {}).includes(true) ? BLACKLIST_BADGE : ""}
               <span class="admin-list__meta">${esc(r[r.preferred_contact] || r.contact)} — ${new Date(r.created_at).toLocaleDateString("ru-RU")}</span>
             </div>
             <a href="#/requests/${r.id}" class="btn btn--ghost btn--sm">Открыть</a>
@@ -756,11 +757,14 @@ async function renderRequests(content) {
     </div>`;
 }
 
+const BLACKLIST_BADGE = `<span class="blacklist-badge">в чёрном списке</span>`;
+
 const REQUEST_CONTACT_LABELS = { email: "E-mail", phone: "Телефон", telegram: "Telegram" };
 
 function requestContactRows(r) {
   // Requests created before the separate fields existed only have `contact`.
-  if (!r.email) return `<dt>Контакт</dt><dd>${esc(r.contact)}</dd>`;
+  if (!r.email) return `<dt>Контакт</dt><dd>${esc(r.contact)}${
+    Object.values(r.blacklist ?? {}).includes(true) ? ` ${BLACKLIST_BADGE}` : ""}</dd>`;
 
   return Object.entries(REQUEST_CONTACT_LABELS)
     .filter(([key]) => r[key])
@@ -768,8 +772,22 @@ function requestContactRows(r) {
       <dt>${label}</dt>
       <dd>${esc(r[key])}${r.preferred_contact === key
         ? ` <span class="request-detail__badge">предпочтительный</span>`
-        : ""}</dd>`)
+        : ""}${r.blacklist?.[key] ? ` ${BLACKLIST_BADGE}` : ""}</dd>`)
     .join("");
+}
+
+// `r.blacklist` has an entry for each contact that can be blacklisted: true if it is.
+// Both buttons show when only one of the two contacts is on the list, e.g. after
+// the same client came back with a new e-mail but the old phone.
+function blacklistHTML(r) {
+  const states = Object.values(r.blacklist ?? {});
+  if (!states.length) return "";
+  return `
+    <div class="request-blacklist">
+      ${states.includes(false) ? `<button type="button" class="btn btn--danger btn--sm" data-blacklist="add">В чёрный список</button>` : ""}
+      ${states.includes(true) ? `<button type="button" class="btn btn--ghost btn--sm" data-blacklist="remove">Убрать из чёрного списка</button>` : ""}
+      <p class="request-blacklist__hint">Новые заявки с e-mail или телефоном из чёрного списка не принимаются.</p>
+    </div>`;
 }
 
 async function renderRequest(content, id) {
@@ -801,8 +819,20 @@ async function renderRequest(content, id) {
         <h3>Описание проекта</h3>
         <p class="request-detail__description">${esc(r.description)}</p>
         ${attachments ? `<h3>Вложения</h3><div class="attachments">${attachments}</div>` : ""}
+        ${blacklistHTML(r)}
       </div>
     </div>`;
+
+  content.querySelectorAll("[data-blacklist]").forEach((btn) => btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try {
+      await (btn.dataset.blacklist === "add" ? api.requests.blacklist(id) : api.requests.unblacklist(id));
+      await renderRequest(content, id);
+    } catch (err) {
+      alert("Не удалось изменить чёрный список: " + err.message);
+      btn.disabled = false;
+    }
+  }));
 }
 
 // ── Utilities ──────────────────────────────────────────────────────────────────
