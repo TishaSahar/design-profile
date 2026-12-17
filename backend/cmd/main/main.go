@@ -102,7 +102,7 @@ func main() {
 
 	authSvc := service.NewAuthService(otpRepo, emailClient, cfg.Email.AdminEmail, cfg.JWT.Secret, cfg.JWT.ExpirationHours)
 	projectSvc := service.NewProjectService(projectRepo)
-	requestSvc := service.NewRequestService(requestRepo)
+	requestSvc := service.NewRequestService(requestRepo, repository.NewBlacklistRepository(pool))
 	contactSvc := service.NewContactService(&model.Contacts{
 		Email:     aboutContacts.Email,
 		Instagram: aboutContacts.Instagram,
@@ -218,6 +218,8 @@ func main() {
 		{
 			adminRequests.GET("", requestH.ListRequests)
 			adminRequests.GET("/:id", requestH.GetRequest)
+			adminRequests.POST("/:id/blacklist", requestH.BlacklistRequest)
+			adminRequests.DELETE("/:id/blacklist", requestH.UnblacklistRequest)
 			adminRequests.GET("/:id/attachments/:attachmentId", requestH.ServeAttachment)
 		}
 

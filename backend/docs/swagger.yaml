@@ -437,6 +437,74 @@ paths:
       summary: Serve attachment file (admin)
       tags:
       - admin
+  /admin/requests/{id}/blacklist:
+    delete:
+      description: Removes the request's e-mail and phone from the blacklist.
+      parameters:
+      - description: Request UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Take the client of a request off the blacklist (admin)
+      tags:
+      - admin
+    post:
+      description: 'Adds the request''s e-mail and phone to the blacklist: new requests
+        with either of them are refused.'
+      parameters:
+      - description: Request UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Blacklist the client of a request (admin)
+      tags:
+      - admin
   /auth/request-otp:
     post:
       consumes:
@@ -705,6 +773,12 @@ paths:
             type: object
         "400":
           description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "403":
+          description: The e-mail or phone is blacklisted
           schema:
             additionalProperties:
               type: string
